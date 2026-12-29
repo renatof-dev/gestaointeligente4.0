@@ -1,6 +1,6 @@
 ﻿; Instalador - Gestão Inteligente 4.0
 #define AppName "Gestão Inteligente 4.0"
-#define AppVersion "4.0.1"
+#define AppVersion "4.0.2"
 #define AppExe "GestaoInteligente.exe"
 
 [Setup]
@@ -24,7 +24,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 CloseApplications=yes
-VersionInfoVersion=4.0.1.0
+VersionInfoVersion=4.0.2.0
 VersionInfoDescription=Instalador do {#AppName}
 VersionInfoProductName={#AppName}
 

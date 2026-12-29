@@ -454,12 +454,15 @@ def pick_date_dialog(parent: QWidget | None, current: QDate, title: str) -> QDat
 
 
 class MainWindow(QMainWindow):
+    auto_update_check_finished = Signal(object)
+
     def __init__(self, db: Database, current_user: AuthUser) -> None:
         super().__init__()
         self.db = db
         self.current_user = current_user
         self.sales_service = SalesService(db)
         self.backup_service = BackupService()
+        self.auto_update_check_finished.connect(self._on_auto_update_result)
         self.setWindowTitle(APP_NAME)
         if Path(DEFAULT_SYSTEM_LOGO).exists():
             self.setWindowIcon(QIcon(str(DEFAULT_SYSTEM_LOGO)))
@@ -563,10 +566,13 @@ class MainWindow(QMainWindow):
                 info = check_for_update()
             except Exception:
                 info = None
-            if info is not None:
-                QTimer.singleShot(0, lambda: self._prompt_update(info))
+            self.auto_update_check_finished.emit(info)
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _on_auto_update_result(self, info: UpdateInfo | None) -> None:
+        if info is not None:
+            self._prompt_update(info)
 
     def _prompt_update(self, info: UpdateInfo) -> None:
         answer = QMessageBox.question(

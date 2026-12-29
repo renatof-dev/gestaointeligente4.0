@@ -5,7 +5,7 @@ from unittest import mock
 
 from app.config import APP_VERSION
 from app.services.update_service import UpdateInfo
-from app.ui.main_window import SettingsPage
+from app.ui.main_window import MainWindow, SettingsPage
 
 
 def test_secao_atualizacoes_existe(qapp, db):
@@ -56,3 +56,15 @@ def test_botao_verificar_com_atualizacao(qapp, db):
         _wait(qapp)
     assert "99.0.0" in page.update_status_lbl.text()
     assert page.btn_check_update.isEnabled()
+
+
+def test_auto_update_recebe_resultado_na_thread_principal(qapp, db, user):
+    window = MainWindow(db, user)
+    info = UpdateInfo(version="99.0.0", download_url="https://x/att.exe", size_bytes=100, notes="")
+    window._prompt_update = mock.Mock()
+
+    with mock.patch("app.ui.main_window.check_for_update", return_value=info):
+        window._check_for_updates()
+        _wait(qapp)
+
+    window._prompt_update.assert_called_once_with(info)

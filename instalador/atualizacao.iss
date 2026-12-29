@@ -2,7 +2,7 @@
 ; Mesmo AppId do instalador original: atualiza os arquivos em cima da instalação existente.
 ; Os dados (banco, backups) ficam em %LOCALAPPDATA%\GestaoInteligente e não são tocados.
 #define AppName "Gestão Inteligente 4.0"
-#define AppVersion "4.0.1"
+#define AppVersion "4.0.2"
 #define AppExe "GestaoInteligente.exe"
 #define UpdateName "Atualização - Gestão Inteligente 4.0"
 
@@ -28,7 +28,7 @@ PrivilegesRequired=admin
 CloseApplications=yes
 CreateUninstallRegKey=no
 UpdateUninstallLogAppName=no
-VersionInfoVersion=4.0.1.0
+VersionInfoVersion=4.0.2.0
 VersionInfoDescription=Pacote de Atualização do {#AppName}
 VersionInfoProductName={#UpdateName}
 

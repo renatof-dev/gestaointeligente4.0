@@ -21,7 +21,7 @@ BACKUP_DIR = BASE_DIR / "backups"
 PDF_DIR = BASE_DIR / "cupons"
 
 APP_NAME = "Gestão Inteligente 4.0"
-APP_VERSION = "4.0.1"
+APP_VERSION = "4.0.2"
 DEFAULT_MASTER_USERNAME = "admin"
 DEFAULT_MASTER_PASSWORD = "admin123"
 

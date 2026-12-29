@@ -1,6 +1,9 @@
 """Testes da paginacao da listagem de Produtos (11 por pagina)."""
 from __future__ import annotations
 
+from PySide6.QtWidgets import QDialog, QPushButton
+
+from app.ui import main_window
 from app.ui.main_window import ProductsPage
 
 
@@ -55,6 +58,25 @@ def test_edicao_mapeia_produto_correto_na_pagina(qapp, db, user, product_factory
     page.table.setCurrentCell(0, 0)
     row0_id = int(page._product_rows[0]["id"])
     assert row0_id == 12
+
+
+def test_clique_editar_abre_produto_correto_na_pagina(qapp, db, user, product_factory, monkeypatch):
+    page = _make_page(db, user, 25, product_factory)
+    page._go_to_page(1)
+    opened_ids = []
+
+    class FakeProductDialog:
+        def __init__(self, _db, _user, product_id=None):
+            opened_ids.append(product_id)
+
+        def exec(self):
+            return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(main_window, "ProductDialog", FakeProductDialog)
+    edit_button = page.table.cellWidget(0, 8).findChild(QPushButton)
+    edit_button.click()
+
+    assert opened_ids == [12]
 
 
 def test_excluir_ultimo_item_da_pagina_volta_uma(qapp, db, user, product_factory):

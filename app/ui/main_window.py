@@ -3402,19 +3402,19 @@ class ProductsPage(BasePage):
         self.table.setCurrentCell(-1, -1)
 
     def _run_row_action(self, row: int, action: str) -> None:
-        self.table.setCurrentCell(row, 0)
         if action == "edit":
-            self.edit_item()
+            self.edit_item(row)
         else:
-            self.delete_item()
+            self.delete_item(row)
 
     def add_item(self) -> None:
         dlg = ProductDialog(self.db, self.user)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def edit_item(self) -> None:
-        row = self.table.currentRow()
+    def edit_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._product_rows):
             return
         product_id = int(self._product_rows[row]["id"])
@@ -3422,8 +3422,9 @@ class ProductsPage(BasePage):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def delete_item(self) -> None:
-        row = self.table.currentRow()
+    def delete_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._product_rows):
             return
         product_id = int(self._product_rows[row]["id"])
@@ -4013,27 +4014,28 @@ class ClientsPage(BasePage):
         self.filter_email.clear()
 
     def _run_row_action(self, row: int, action: str) -> None:
-        self.table.setCurrentCell(row, 0)
         if action == "edit":
-            self.edit_item()
+            self.edit_item(row)
         else:
-            self.delete_item()
+            self.delete_item(row)
 
     def add_item(self) -> None:
         dlg = ClientDialog(self.db)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def edit_item(self) -> None:
-        row = self.table.currentRow()
+    def edit_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._client_rows):
             return
         dlg = ClientDialog(self.db, int(self._client_rows[row]["id"]))
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def delete_item(self) -> None:
-        row = self.table.currentRow()
+    def delete_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._client_rows):
             return
         self.db.execute("DELETE FROM clients WHERE id = ?", (int(self._client_rows[row]["id"]),))
@@ -4528,27 +4530,28 @@ class SuppliersPage(BasePage):
         self._reflow_supplier_cards()
 
     def _run_row_action(self, row: int, action: str) -> None:
-        self.table.setCurrentCell(row, 0)
         if action == "edit":
-            self.edit_item()
+            self.edit_item(row)
         else:
-            self.delete_item()
+            self.delete_item(row)
 
     def add_item(self) -> None:
         dlg = SupplierDialog(self.db)
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def edit_item(self) -> None:
-        row = self.table.currentRow()
+    def edit_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._supplier_rows):
             return
         dlg = SupplierDialog(self.db, int(self._supplier_rows[row]["id"]))
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def delete_item(self) -> None:
-        row = self.table.currentRow()
+    def delete_item(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0 or row >= len(self._supplier_rows):
             return
         self.db.execute("DELETE FROM suppliers WHERE id = ?", (int(self._supplier_rows[row]["id"]),))
@@ -5712,11 +5715,10 @@ class UsersPage(BasePage):
         header.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
 
     def _run_user_action(self, row: int, action: str) -> None:
-        self.table.setCurrentCell(row, 0)
         if action == "edit":
-            self.edit_user()
+            self.edit_user(row)
         else:
-            self.disable_user()
+            self.disable_user(row)
 
     def refresh(self) -> None:
         term = f"%{self.search.text().strip()}%"
@@ -5822,16 +5824,18 @@ class UsersPage(BasePage):
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def edit_user(self) -> None:
-        row = self.table.currentRow()
+    def edit_user(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0:
             return
         dlg = UserDialog(self.db, int(self.table.item(row, 0).text()))
         if dlg.exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
-    def disable_user(self) -> None:
-        row = self.table.currentRow()
+    def disable_user(self, row: int | None = None) -> None:
+        if row is None:
+            row = self.table.currentRow()
         if row < 0:
             return
         user_id = int(self.table.item(row, 0).text())
